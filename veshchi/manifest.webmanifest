@@ -1,0 +1,17 @@
+{
+  "name": "Вещи в теле",
+  "short_name": "Вещи в теле",
+  "description": "Техника Е. Л. Милютиной: телесное ощущение превращается в образ, и вы получаете от него послание.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#051629",
+  "theme_color": "#051629",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

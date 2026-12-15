@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051629">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Вещи в теле">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Вещи в теле</title>
+<meta name="description" content="Техника «Вещи в теле» по Е. Л. Милютиной: ощущение в теле становится образом, с которым можно поговорить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #051629; --bg2: #03101F; --surface: #0A2142;
+  --ink: #fff; --muted: #9DB0CC;
+  --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.35);
+  --blue: #0082FE; --blue-hi: #2A96FF; --blue-soft: rgba(0,130,254,.14);
+  --danger: #FF7A7E;
+  --display: "Oswald","Arial Narrow",Impact,sans-serif;
+  --body: "Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { background: var(--bg); padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body);
+  padding: 0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px)); overflow-x: clip; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; padding-top: 16px; }
+h1,h2,h3 { font-family: var(--display); font-weight: 700; text-transform: uppercase; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px,11vw,72px); line-height: 1.08; }
+h2 { font-size: 1.5rem; line-height: 1.1; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+.b { color: var(--blue); }
+.lbl { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600; line-height: 1.4; }
+.muted { color: var(--muted); }
+
+.banner { position: relative; overflow: hidden; isolation: isolate; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 20px; padding: 34px 22px 26px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.banner::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8cc8ff 0, var(--blue) 45%, #03264d 100%); opacity: .9; }
+.sign { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.btn { appearance: none; border: 0; cursor: pointer; background: var(--blue); color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-size: .85rem; padding: 15px 22px; border-radius: 12px; min-height: 48px; }
+.btn:hover { background: var(--blue-hi); }
+.btn.ghost { background: transparent; border: 1px solid var(--line-strong); }
+.btn.ghost:hover { background: var(--blue-soft); }
+.btn.small { padding: 8px 14px; min-height: 36px; font-size: .72rem; }
+.btn.danger { color: var(--danger); border-color: rgba(255,122,126,.5); }
+.btn:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--blue-hi); font-size: 1.3rem; line-height: 1; }
+details[open] > summary::after { content: "–"; }
+.dbody { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.dbody ul { margin: 0; padding-left: 20px; }
+.example q { display: block; }
+.example .step { color: var(--muted); }
+
+/* practice */
+.prog { display: flex; gap: 6px; }
+.prog i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+.prog i.on { background: var(--blue); }
+.prog i.cur { background: var(--blue-hi); }
+.q { display: flex; flex-direction: column; gap: 8px; }
+.q label { font-weight: 600; }
+.q .hint { font-size: .85rem; color: var(--muted); }
+textarea { width: 100%; min-height: 84px; resize: vertical; background: var(--bg2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; line-height: 1.5; }
+.scale { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale button { flex: 1 0 36px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-weight: 600; }
+.scale button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+.breathe { background: var(--blue-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.nav { display: flex; justify-content: space-between; gap: 10px; }
+
+/* diary */
+.entry { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.entry summary { flex-direction: column; gap: 2px; padding-right: 44px; position: relative; }
+.entry summary::after { position: absolute; right: 16px; top: 14px; }
+.entry .date { font-size: .72rem; color: var(--muted); letter-spacing: .08em; }
+.entry dl { margin: 0; display: grid; gap: 10px; }
+.entry dt { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.entry dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.delta { font-family: var(--display); color: var(--blue-hi); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home" class="wrap" style="padding:0">
+    <header class="banner">
+      <h1>Вещи<br><span class="b">в теле</span></h1>
+      <p class="sign">по Екатерине Леонидовне Милютиной</p>
+    </header>
+
+    <p class="muted">Осознать телесное проявление внутреннего конфликта или чувства, перевести его в образ, установить контакт и получить послание от этой части. Занимает 20–40 минут. Можно делать самому, в паре или с ведущим.</p>
+
+    <div class="row">
+      <button class="btn" id="start" type="button">Начать практику</button>
+      <button class="btn ghost" id="resume" type="button" hidden>Продолжить начатое</button>
+    </div>
+
+    <details class="example">
+      <summary>Пример</summary>
+      <div class="dbody">
+        <p>Клиентка говорит: «Когда я думаю о встрече с начальником, у меня болит желудок».</p>
+        <p>Она закрывает глаза, находит ощущение — «шар, серый, холодный, металлический». Выносит наружу — «лежит передо мной, как железный шар».</p>
+        <p><span class="step">Что он делает?</span> — Давит, будто защищает меня.<br>
+           <span class="step">От чего защищает?</span> — От страха быть униженной.<br>
+           <span class="step">Что ему нужно?</span> — Чтобы я перестала бояться и сказала правду.</p>
+        <p>После этого шар начинает плавиться, становится тёплым, течёт в землю. Клиентка чувствует лёгкость и спокойствие.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Как проходит практика</summary>
+      <div class="dbody">
+        <ul>
+          <li><b>Вход в тему</b> — выбрать симптом, чувство или напряжённую ситуацию.</li>
+          <li><b>Локализация</b> — найти ощущение в теле, описать размер, форму, цвет, температуру, превратить в предмет или существо.</li>
+          <li><b>Вынесение на экран</b> — положить образ перед собой и посмотреть на него со стороны.</li>
+          <li><b>Смысл и трансформация</b> — задать образу вопросы и понаблюдать, как он меняется.</li>
+          <li><b>Завершение</b> — забрать смысл и ресурс, вернуться в тело и реальность.</li>
+        </ul>
+        <p class="muted">Ответы можно писать или просто проговаривать про себя: записи остаются только на этом телефоне.</p>
+      </div>
+    </details>
+
+    <section>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2>Дневник</h2>
+        <span class="lbl" id="count"></span>
+      </div>
+      <div id="diary" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="muted" id="empty">Пока записей нет. Здесь появятся завершённые практики.</p>
+    </section>
+  </section>
+
+  <section id="session" class="wrap" style="padding:0" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <button class="btn ghost small" id="exit" type="button">← Выйти</button>
+      <span class="lbl" id="stepLbl"></span>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="card" id="stepCard"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" type="button">Назад</button>
+      <button class="btn" id="next" type="button">Далее</button>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  'use strict';
+  var KEY_DIARY = 'veshchi.diary.v1', KEY_DRAFT = 'veshchi.draft.v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var STEPS = [
+    { title: 'Вход в тему', intro: 'Выберите тему: физическое ощущение, эмоциональное состояние или напряжённую ситуацию. Устройтесь удобно, можно закрыть глаза.', q: [
+      { k: 'theme', t: 'Что именно сейчас беспокоит?' },
+      { k: 'voice', t: 'Если бы это чувство или симптом мог говорить, о чём бы он говорил?' },
+      { k: 'place', t: 'Где в теле это ощущается сильнее всего?' }
+    ], scale: { k: 'before', t: 'Насколько сильно это сейчас, от 0 до 10?' } },
+    { title: 'Локализация и телесное внимание', intro: 'Направьте внимание в то место, где ощущение сильнее всего.', q: [
+      { k: 'sense', t: 'Какого оно размера, формы, цвета, температуры?', h: 'Твёрдое или мягкое? Двигается или статично?' },
+      { k: 'image', t: 'Если бы это ощущение было предметом или существом — чем бы оно было?', h: 'Оно внутри тебя или снаружи?' },
+      { k: 'name', t: 'Как бы ты его назвал(а)?' }
+    ] },
+    { title: 'Вынесение на экран', intro: 'Представьте, что вы кладёте этот образ перед собой, как на экран.', q: [
+      { k: 'look', t: 'Посмотри на него: какой он теперь? Изменился ли?' },
+      { k: 'feel', t: 'Что ты чувствуешь, когда смотришь на него?' },
+      { k: 'does', t: 'Что он делает? Что он хочет? Что произойдёт, если он это получит?' }
+    ] },
+    { title: 'Исследование смысла и трансформация', intro: 'Задавайте вопросы образу и записывайте то, что приходит первым, без оценки.', q: [
+      { k: 'why', t: 'Зачем ты здесь?' },
+      { k: 'protects', t: 'Что ты защищаешь?' },
+      { k: 'needs', t: 'Что тебе нужно, чтобы измениться или уйти?' },
+      { k: 'says', t: 'Что ты хочешь сказать?' },
+      { k: 'changes', t: 'Наблюдай, как он трансформируется: растворяется, меняет цвет, становится светом. Что происходит?' },
+      { k: 'after', t: 'Что ты чувствуешь теперь? Где это ощущается?' }
+    ] },
+    { title: 'Завершение и интеграция', intro: '', q: [
+      { k: 'insight', t: 'Что нового ты понял(а) через этот контакт?' },
+      { k: 'resource', t: 'Какой смысл или ресурс получил(а)?' },
+      { k: 'promise', t: 'Есть ли что-то, что хочется сделать или пообещать себе?' }
+    ], scale: { k: 'afterScore', t: 'Насколько сильно это сейчас, от 0 до 10?' },
+      breathe: 'Сделай пару глубоких вдохов, почувствуй тело, опору, реальность. Можно нарисовать результат или записать его здесь.' }
+  ];
+
+  function load(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var diary = load(KEY_DIARY, []);
+  var draft = load(KEY_DRAFT, null);
+  var cur = null, step = 0;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function show(which) { $('home').hidden = which !== 'home'; $('session').hidden = which !== 'session'; window.scrollTo(0, 0); }
+
+  /* ---------- practice ---------- */
+  function renderStep() {
+    var s = STEPS[step], c = $('stepCard');
+    c.textContent = '';
+    c.appendChild(el('h3', null, 'Этап ' + (step + 1) + '. ' + s.title));
+    if (s.intro) c.appendChild(el('p', 'muted', s.intro));
+    s.q.forEach(function (q) {
+      var box = el('div', 'q'), id = 'f-' + q.k;
+      var l = el('label', null, q.t); l.htmlFor = id; box.appendChild(l);
+      if (q.h) box.appendChild(el('span', 'hint', q.h));
+      var ta = el('textarea'); ta.id = id; ta.value = cur[q.k] || '';
+      ta.addEventListener('input', function () { cur[q.k] = ta.value; persist(); });
+      box.appendChild(ta); c.appendChild(box);
+    });
+    if (s.scale) {
+      var sb = el('div', 'q'); sb.appendChild(el('label', null, s.scale.t));
+      var sc = el('div', 'scale'); sc.setAttribute('role', 'group');
+      for (var n = 0; n <= 10; n++) (function (n) {
+        var b = el('button', null, String(n)); b.type = 'button';
+        b.setAttribute('aria-pressed', cur[s.scale.k] === n ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          cur[s.scale.k] = cur[s.scale.k] === n ? null : n; persist();
+          [].forEach.call(sc.children, function (x, i) { x.setAttribute('aria-pressed', cur[s.scale.k] === i ? 'true' : 'false'); });
+        });
+        sc.appendChild(b);
+      })(n);
+      sb.appendChild(sc); c.appendChild(sb);
+    }
+    if (s.breathe) c.appendChild(el('p', 'breathe', s.breathe));
+    var last = step === STEPS.length - 1;
+    $('stepLbl').textContent = (step + 1) + ' из ' + STEPS.length;
+    $('prev').style.visibility = step === 0 ? 'hidden' : 'visible';
+    $('next').textContent = last ? 'Завершить' : 'Далее';
+    var p = $('prog'); p.textContent = '';
+    STEPS.forEach(function (_, i) { p.appendChild(el('i', i < step ? 'on' : i === step ? 'cur' : '')); });
+    window.scrollTo(0, 0);
+  }
+
+  function persist() { save(KEY_DRAFT, { cur: cur, step: step }); }
+
+  function begin(resume) {
+    if (resume && draft) { cur = draft.cur; step = draft.step || 0; }
+    else { cur = {}; step = 0; }
+    persist(); show('session'); renderStep();
+  }
+
+  function finish() {
+    cur.id = Date.now().toString(36);
+    cur.ts = Date.now();
+    diary.unshift(cur); save(KEY_DIARY, diary);
+    cur = null; draft = null;
+    try { localStorage.removeItem(KEY_DRAFT); } catch (e) {}
+    renderHome(); show('home');
+  }
+
+  /* ---------- home / diary ---------- */
+  function fmt(ts) {
+    return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderHome() {
+    draft = load(KEY_DRAFT, null);
+    $('resume').hidden = !draft;
+    var d = $('diary'); d.textContent = '';
+    $('empty').hidden = diary.length > 0;
+    $('count').textContent = diary.length ? 'Записей: ' + diary.length : '';
+    diary.forEach(function (e, idx) {
+      var det = el('details', 'entry'), sm = el('summary');
+      sm.appendChild(el('span', null, e.name || e.image || e.theme || 'Без названия'));
+      sm.appendChild(el('span', 'date', fmt(e.ts)));
+      det.appendChild(sm);
+      var body = el('div', 'dbody'), dl = el('dl');
+      if (typeof e.before === 'number' || typeof e.afterScore === 'number') {
+        var t = el('div'); t.appendChild(el('dt', null, 'Сила ощущения'));
+        var dd = el('dd', 'delta', (typeof e.before === 'number' ? e.before : '?') + ' → ' + (typeof e.afterScore === 'number' ? e.afterScore : '?'));
+        t.appendChild(dd); dl.appendChild(t);
+      }
+      STEPS.forEach(function (s) { s.q.forEach(function (q) {
+        if (!e[q.k] || !String(e[q.k]).trim()) return;
+        var w = el('div'); w.appendChild(el('dt', null, q.t)); w.appendChild(el('dd', null, e[q.k])); dl.appendChild(w);
+      }); });
+      body.appendChild(dl);
+      var del = el('button', 'btn ghost danger small', 'Удалить запись'); del.type = 'button';
+      var yes = el('button', 'btn danger small', 'Точно удалить'); yes.type = 'button'; yes.hidden = true;
+      del.addEventListener('click', function () { del.hidden = true; yes.hidden = false; });
+      yes.addEventListener('click', function () { diary.splice(idx, 1); save(KEY_DIARY, diary); renderHome(); });
+      var r = el('div', 'row'); r.appendChild(del); r.appendChild(yes); body.appendChild(r);
+      det.appendChild(body); d.appendChild(det);
+    });
+  }
+
+  $('start').addEventListener('click', function () {
+    if (draft && !confirm('Начатая практика будет удалена. Начать заново?')) return;
+    begin(false);
+  });
+  $('resume').addEventListener('click', function () { begin(true); });
+  $('exit').addEventListener('click', function () { renderHome(); show('home'); });
+  $('prev').addEventListener('click', function () { if (step > 0) { step--; persist(); renderStep(); } });
+  $('next').addEventListener('click', function () {
+    if (step < STEPS.length - 1) { step++; persist(); renderStep(); } else finish();
+  });
+
+  renderHome();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
